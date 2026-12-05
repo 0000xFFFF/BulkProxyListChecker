@@ -1,4 +1,4 @@
-# proxyme
+# bplc
 
 A multithreaded tester for HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, with
 [FoxyProxy](https://github.com/foxyproxy/firefox-extension/wiki/Import-Proxy-List) list export.
@@ -40,7 +40,7 @@ Options go after `--`.
 ## Options
 
 ```console
-Usage: proxyme [options]
+Usage: bplc [options]
   -l, --list FILE          protocol://ip:port per line (default: lists/all.txt)
       --db [FILE]          record results, skip already tested (default: lists/tested.csv)
       --sort               no testing: save the database sorted, quickest first

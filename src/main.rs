@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use reqwest::blocking::Client;
 use reqwest::{redirect, Proxy};
 
-const USAGE: &str = "Usage: proxyme [options]
+const USAGE: &str = "Usage: bplc [options]
   -l, --list FILE          protocol://ip:port per line (default: lists/all.txt)
       --db [FILE]          record results, skip already tested (default: lists/tested.csv)
       --sort               no testing: save the database sorted, quickest first

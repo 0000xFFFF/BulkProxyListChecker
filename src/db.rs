@@ -75,7 +75,7 @@ fn read(path: &str) -> io::Result<String> {
     if !text.is_empty() && text.lines().next() != Some(HEADER) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            format!("{path} is not a proxyme database"),
+            format!("{path} is not a bplc database"),
         ));
     }
     Ok(text)
