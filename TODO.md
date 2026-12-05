@@ -1,1 +1,3 @@
 - need to cleanup code move all util funcs to util.rs
+- add more ips
+    - maybe make the tool test the ip with port itself
