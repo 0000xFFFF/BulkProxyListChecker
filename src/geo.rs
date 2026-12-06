@@ -3,7 +3,7 @@
 use std::net::IpAddr;
 use std::path::Path;
 
-use maxminddb::{geoip2, Reader};
+use maxminddb::{Reader, geoip2};
 
 /// DB-IP "IP to Country Lite" (CC BY 4.0, https://db-ip.com), downloaded by the user.
 pub const GEO_FILE: &str = "lists/dbip-country.mmdb";

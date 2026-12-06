@@ -5,7 +5,8 @@ A multithreaded tester for HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, with
 
 ## What it does
 
-- Reads proxies from `lists/all.txt` and skips duplicates and invalid lines.
+- Reads proxies from `lists/ips.txt` and skips duplicates and invalid lines.
+- Finds out which protocols each `ip:port` speaks, if the list does not say.
 - Sends a request through each proxy (50 at a time by default).
 - Prints whether each one works, its response time and its exit IP.
 - Optionally records results in a CSV, so a later run skips proxies already tested.
@@ -13,14 +14,22 @@ A multithreaded tester for HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, with
 
 ## Add your proxies
 
-Put them in `lists/all.txt`, one per line, as `protocol://ip:port`:
+Put them in `lists/ips.txt`, one per line, as `ip:port`:
 
 ```text
-http://203.0.113.10:8080
-https://203.0.113.11:443
-socks4://203.0.113.12:1080
-socks5://203.0.113.13:1080
+203.0.113.10:8080
+203.0.113.11:1080
 # lines starting with # are ignored
+```
+
+Each address is tried as `http`, `https`, `socks4` and `socks5`, and more than
+one may work. If nothing accepts a connection on the port, all four are marked
+failed (`closed`) without being tried.
+
+If you know the protocol, write `protocol://ip:port` to test only that one:
+
+```text
+socks5://203.0.113.13:1080
 ```
 
 The protocol must be one of `http`, `https`, `socks4` or `socks5`, in lowercase.
@@ -41,7 +50,7 @@ Options go after `--`.
 
 ```console
 Usage: bplc [options]
-  -l, --list FILE          protocol://ip:port per line (default: lists/all.txt)
+  -l, --list FILE          ip:port or protocol://ip:port per line (default: lists/ips.txt)
       --db [FILE]          record results, skip already tested (default: lists/tested.csv)
       --sort               no testing: save the database sorted, quickest first
   -t, --threads N          parallel checks (default: 50)
@@ -73,7 +82,7 @@ proxy,status,response_ms,exit_ip,same_ip,error,tested_at
 ```
 
 - `same_ip`: whether the exit IP matches the proxy's address.
-- `error`: why it failed (`timeout`, `connect`, `request`, `http_<code>`, `bad_reply`, `bad_proxy`).
+- `error`: why it failed (`timeout`, `connect`, `request`, `http_<code>`, `bad_reply`, `bad_proxy`, `closed`).
 - `tested_at`: time in UTC.
 
 Both working and failed proxies are skipped on later runs. To test everything
